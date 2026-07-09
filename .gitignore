@@ -1,0 +1,8 @@
+node_modules
+dist
+.DS_Store
+*.local
+
+# Design reference assets (not part of the app)
+0709.mp4
+designlikethis.jpg
