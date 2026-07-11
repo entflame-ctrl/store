@@ -1,5 +1,4 @@
 import useSmoothScroll from './hooks/useSmoothScroll'
-import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import Marquee from './components/Marquee'
 import FeaturedProducts from './components/FeaturedProducts'
@@ -12,7 +11,6 @@ export default function App() {
 
   return (
     <>
-      <Navbar />
       <main>
         <Hero />
         <Marquee />

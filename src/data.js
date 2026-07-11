@@ -4,6 +4,38 @@
 const img = (id, w = 1200) =>
   `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`
 
+// 3:4 portrait crop for the orbiting hero cards.
+const gimg = (id) =>
+  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=420&h=560&q=80`
+
+// Shared placeholder copy for the project detail pages. Each of the 12 orbiting
+// cards opens a project page; only the title varies for now — the two body
+// paragraphs and the eyebrow are shared placeholders (swap per-project later).
+const PROJECT_EYEBROW = 'The Concept'
+const PROJECT_PARAGRAPHS = [
+  'A quiet study in texture and light, captured across the rural estates of southern France. This series explores the interplay between architecture, nature, and the human form — finding beauty in the spaces where the cultivated meets the untamed.',
+  'Shot over three weeks during late autumn, the warm natural palette and soft directional light give each frame a sense of stillness. The project is a meditation on place, presence, and the slow passage of time through forgotten landscapes.',
+]
+
+// 12 dark-background electronics photos for the orbiting sphere hero, chosen by
+// measured mean luminance (darkest first) so the set stays moody and cohesive.
+// Alternates portrait product shots with interior / spatial shots for rhythm.
+// Each carries a short, evocative project name shown on its detail page.
+export const heroGallery = [
+  { id: 'g01', alt: 'Electronics detail', image: gimg('1517336714731-489689fd1ca8'), name: 'The Merge' },
+  { id: 'g02', alt: 'Product still life', image: gimg('1546027658-7aa750153465'), name: 'Still Life' },
+  { id: 'g03', alt: 'Device close-up', image: gimg('1595941069915-4ebc5197c14a'), name: 'Golden Hour' },
+  { id: 'g04', alt: 'Gadget in low light', image: gimg('1610945265064-0e34e5519bbf'), name: 'Nightfall' },
+  { id: 'g05', alt: 'Studio product shot', image: gimg('1526738549149-8e07eca6c147'), name: 'Maison' },
+  { id: 'g06', alt: 'Circuit detail', image: gimg('1518770660439-4636190af475'), name: 'The Crossing' },
+  { id: 'g07', alt: 'Portable speaker', image: gimg('1608043152269-423dbba4e7e1'), name: 'Reverie' },
+  { id: 'g08', alt: 'Interior setup', image: gimg('1550009158-9ebf69173e03'), name: 'The Hollow' },
+  { id: 'g09', alt: 'Living-room display', image: gimg('1527443224154-c4a3942d3acf'), name: 'Solitude' },
+  { id: 'g10', alt: 'Over-ear headphones', image: gimg('1484704849700-f032a568e944'), name: 'Aftermath' },
+  { id: 'g11', alt: 'Workspace scene', image: gimg('1618384887929-16ec33fab9ef'), name: 'The Ritual' },
+  { id: 'g12', alt: 'Laptop on desk', image: gimg('1496181133206-80ce9b88a853'), name: 'Passage' },
+].map((c) => ({ ...c, eyebrow: PROJECT_EYEBROW, paragraphs: PROJECT_PARAGRAPHS }))
+
 // Hero storytelling products — each becomes one scroll "chapter".
 export const heroProducts = [
   {

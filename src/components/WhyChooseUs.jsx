@@ -10,19 +10,19 @@ export default function WhyChooseUs() {
           {/* Left — heading + stats */}
           <Reveal>
             <span className="eyebrow">Why Prakash</span>
-            <h2 className="mt-3 font-display text-4xl font-bold leading-tight tracking-tight md:text-5xl">
-              A store Kathmandu <span className="text-gradient-blue">trusts.</span>
+            <h2 className="mt-3 font-tenor text-4xl leading-tight tracking-tight text-cream-50 md:text-5xl">
+              A store Kathmandu <span className="text-clay-400">trusts.</span>
             </h2>
-            <p className="mt-5 max-w-md text-white/55">
+            <p className="mt-5 max-w-md text-cream-300/70">
               For over 15 years we've delivered genuine electronics with honest pricing and real
               after-sales care. Here's what sets us apart.
             </p>
 
             <div className="mt-10 grid grid-cols-2 gap-4">
               {stats.map((s) => (
-                <div key={s.label} className="rounded-2xl glass p-5">
-                  <p className="font-display text-3xl font-bold text-gradient-blue">{s.value}</p>
-                  <p className="mt-1 text-sm text-white/50">{s.label}</p>
+                <div key={s.label} className="rounded-2xl border border-cream-300 bg-cream-50 p-5 shadow-soft">
+                  <p className="font-tenor text-3xl text-clay-500">{s.value}</p>
+                  <p className="mt-1 text-sm text-bark-400">{s.label}</p>
                 </div>
               ))}
             </div>
@@ -33,14 +33,14 @@ export default function WhyChooseUs() {
             {reasons.map((r) => (
               <div
                 key={r.title}
-                className="group flex items-start gap-5 rounded-3xl glass p-6 transition-all duration-500 hover:border-neon/30 hover:bg-white/[0.06]"
+                className="group flex items-start gap-5 rounded-3xl border border-cream-300 bg-cream-50 p-6 shadow-soft transition-all duration-500 hover:border-clay-300 hover:shadow-soft-lg"
               >
-                <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-electric-500/20 to-neon/10 text-neon ring-1 ring-inset ring-neon/20 transition-all duration-500 group-hover:from-neon group-hover:to-electric-600 group-hover:text-ink-950 group-hover:shadow-glow">
+                <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-clay-500/10 text-clay-500 ring-1 ring-inset ring-clay-500/20 transition-all duration-500 group-hover:bg-gradient-to-br group-hover:from-clay-400 group-hover:to-clay-600 group-hover:text-white group-hover:ring-clay-500/40">
                   <Icon name={r.icon} className="h-7 w-7" />
                 </span>
                 <div>
-                  <h3 className="font-display text-xl font-semibold">{r.title}</h3>
-                  <p className="mt-2 leading-relaxed text-white/55">{r.text}</p>
+                  <h3 className="font-tenor text-xl text-bark-900">{r.title}</h3>
+                  <p className="mt-2 leading-relaxed text-bark-500">{r.text}</p>
                 </div>
               </div>
             ))}

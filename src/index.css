@@ -16,7 +16,7 @@ html {
 }
 
 body {
-  @apply bg-ink-950 text-white font-sans;
+  @apply bg-ink-950 text-cream-300 font-sans;
   margin: 0;
   overflow-x: hidden;
 }
@@ -33,16 +33,16 @@ html.lenis body {
   overflow: hidden;
 }
 
-/* Ambient page background */
+/* Ambient page background — dark ink base with warm, barely-there glows. */
 body::before {
   content: '';
   position: fixed;
   inset: 0;
   z-index: -2;
   background:
-    radial-gradient(60% 50% at 78% 12%, rgba(31, 123, 255, 0.18), transparent 60%),
-    radial-gradient(55% 45% at 12% 85%, rgba(56, 225, 255, 0.12), transparent 60%),
-    linear-gradient(180deg, #04060f 0%, #060a18 45%, #04060f 100%);
+    radial-gradient(60% 50% at 82% 8%, rgba(200, 106, 42, 0.10), transparent 60%),
+    radial-gradient(55% 45% at 10% 88%, rgba(150, 110, 70, 0.09), transparent 60%),
+    linear-gradient(180deg, #04060f 0%, #070b1a 45%, #04060f 100%);
 }
 
 /* Subtle grid overlay */
@@ -61,16 +61,16 @@ body::after {
 
 @layer components {
   .glass {
-    @apply border border-white/10 bg-white/[0.04] backdrop-blur-xl;
+    @apply border border-cream-300 bg-cream-50/70 backdrop-blur-sm;
   }
   .glass-strong {
-    @apply border border-white/15 bg-white/[0.07] backdrop-blur-2xl;
+    @apply border border-cream-300 bg-cream-50 backdrop-blur-sm;
   }
   .container-x {
     @apply mx-auto w-full max-w-[1400px] px-6 md:px-10;
   }
   .eyebrow {
-    @apply text-xs font-medium uppercase tracking-[0.3em] text-electric-400;
+    @apply text-xs font-medium uppercase tracking-[0.3em] text-clay-500;
   }
   .btn-glow {
     @apply relative inline-flex items-center gap-3 overflow-hidden rounded-full px-7 py-3.5
@@ -80,13 +80,13 @@ body::after {
 
 @layer utilities {
   .text-gradient {
-    @apply bg-gradient-to-b from-white via-white to-white/40 bg-clip-text text-transparent;
+    @apply bg-gradient-to-b from-bark-900 via-bark-900 to-bark-500 bg-clip-text text-transparent;
   }
   .text-gradient-blue {
-    @apply bg-gradient-to-r from-neon via-electric-400 to-electric-600 bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-clay-400 via-clay-500 to-clay-600 bg-clip-text text-transparent;
   }
   .glow-ring {
-    box-shadow: 0 0 0 1px rgba(56, 225, 255, 0.25), 0 0 40px -8px rgba(56, 225, 255, 0.5);
+    box-shadow: 0 0 0 1px rgba(200, 106, 42, 0.25), 0 10px 40px -12px rgba(200, 106, 42, 0.35);
   }
 }
 
@@ -95,22 +95,195 @@ body::after {
   width: 9px;
 }
 ::-webkit-scrollbar-track {
-  background: #04060f;
+  background: #efe9e1;
 }
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(#1f7bff, #38e1ff);
+  background: linear-gradient(#e0894a, #c86a2a);
   border-radius: 999px;
 }
 
 ::selection {
-  background: rgba(56, 225, 255, 0.3);
-  color: #fff;
+  background: rgba(200, 106, 42, 0.22);
+  color: #1e1b18;
 }
 
 @media (prefers-reduced-motion: reduce) {
   * {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ---------- Celestial-mobile hero ---------- */
+
+/* Background fades in from white over 0.8s on load. */
+@keyframes heroBgFade {
+  from { background-color: #2a2a5c; }
+  to { background-color: #0d0d30; }
+}
+.hero-fade-in {
+  animation: heroBgFade 0.8s ease-out both;
+}
+
+/* Nav + centre logo fade in together, after the first few cards have bloomed. */
+@keyframes heroSoftIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.hero-nav,
+.hero-logo {
+  animation: heroSoftIn 0.8s ease-out 0.45s both;
+}
+
+.hero-nav-link,
+.hero-brand {
+  font-family: 'Tenor Sans', system-ui, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: #ffffff;
+  font-size: 0.8125rem;
+  text-decoration: none;
+  transition: opacity 0.3s ease;
+}
+.hero-nav-link:hover {
+  opacity: 0.6;
+}
+.hero-brand {
+  font-size: 0.9375rem;
+  letter-spacing: 0.28em;
+}
+
+/* Card resting + hover shadow (box-shadow isn't touched by the rAF transform,
+   so a plain CSS transition handles the deepening). */
+.hero-card {
+  box-shadow: 0 6px 24px rgba(10, 9, 25, 0.35);
+  transition: box-shadow 0.4s ease;
+  border-radius: 2px;
+}
+.hero-card[data-hover='1'] {
+  box-shadow: 0 16px 48px rgba(10, 9, 25, 0.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-fade-in,
+  .hero-nav,
+  .hero-logo {
+    animation: none;
+  }
+}
+
+/* ---------- Responsive: tablet + mobile (below the 1024px desktop breakpoint) ----------
+   Desktop (>=1024px) renders exactly as before — every rule here is gated behind a
+   max-width media query, so nothing below leaks up into the desktop layout. */
+
+/* Fixed hamburger — brand sits on the left of the bar, this sits on the right.
+   Lives above the full-screen menu (z 9500 > 9000) so the same control both opens
+   the menu and, once morphed into an ✕, closes it. Hidden on desktop. */
+.hamburger-fixed {
+  display: none;
+}
+@media (max-width: 1023px) {
+  .hamburger-fixed {
+    position: fixed;
+    top: 1.75rem; /* matches the mobile bar's py-7 */
+    right: 2rem; /* matches px-8 / the divider's right inset */
+    z-index: 9500;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    width: 30px;
+    height: 22px;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    pointer-events: auto;
+  }
+  .hamburger-fixed span {
+    display: block;
+    width: 26px;
+    height: 1.5px;
+    background: #f0edeb;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+  /* Morph the three lines into an ✕ over 0.3s. */
+  .hamburger-fixed.open span:nth-child(1) {
+    transform: translateY(7.5px) rotate(45deg);
+  }
+  .hamburger-fixed.open span:nth-child(2) {
+    opacity: 0;
+  }
+  .hamburger-fixed.open span:nth-child(3) {
+    transform: translateY(-7.5px) rotate(-45deg);
+  }
+}
+
+/* Full-screen menu. Slides in from the right over 0.4s (the .open rule owns that
+   duration); closing falls back to the base rule's 0.3s. Sits above everything
+   (z 9000) — over the sphere, the cards and any open project page. */
+.mobile-menu {
+  display: none;
+}
+@media (max-width: 1023px) {
+  .mobile-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 9000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #0d0d30;
+    transform: translateX(100%);
+    opacity: 0;
+    visibility: hidden;
+    transition: transform 0.3s ease, opacity 0.3s ease, visibility 0s linear 0.3s;
+  }
+  .mobile-menu.open {
+    transform: translateX(0);
+    opacity: 1;
+    visibility: visible;
+    transition: transform 0.4s ease, opacity 0.4s ease, visibility 0s;
+  }
+  .mobile-menu-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2.75rem;
+  }
+  .mobile-menu-link {
+    font-family: 'Tenor Sans', system-ui, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.28em;
+    color: #f0edeb;
+    font-size: 1.75rem;
+    text-decoration: none;
+    transition: opacity 0.3s ease;
+  }
+  .mobile-menu-link:hover {
+    opacity: 0.6;
+  }
+}
+
+/* Shrink the centre logo on phones (~2.5–3rem). !important beats the arbitrary
+   Tailwind clamp() class on the same element. */
+@media (max-width: 767px) {
+  .hero-logo-word {
+    font-size: 2.75rem !important;
+    letter-spacing: 0.1em;
+  }
+  .hero-logo-sub {
+    font-size: 0.6rem !important;
+    letter-spacing: 0.5em;
+    margin-top: 0.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hamburger-fixed span,
+  .mobile-menu {
     transition-duration: 0.001ms !important;
   }
 }

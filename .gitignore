@@ -6,3 +6,13 @@ dist
 # Design reference assets (not part of the app)
 0709.mp4
 designlikethis.jpg
+Electronics_Reference_Image.png
+Electronics_Reference_Image2.png
+Project.png
+Screenshot_1.png
+
+# Local tooling / scratch
+.claude/
+v.mjs
+v-hero.png
+v-below.png
