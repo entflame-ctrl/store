@@ -267,6 +267,60 @@ body::after {
   }
 }
 
+/* Scroll cue — hidden on desktop; shown centred at the bottom of the hero on
+   mobile/tablet (matches the vertical sphere layout below 1024px). Gently bobs
+   to invite a scroll; taps scroll to the first section. */
+.hero-scroll-cue {
+  display: none;
+}
+@media (max-width: 1023px) {
+  .hero-scroll-cue {
+    position: absolute;
+    bottom: 1.75rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 4000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    margin: 0;
+    color: #f0edeb;
+    background: rgba(13, 13, 48, 0.35);
+    border: 1px solid rgba(240, 237, 235, 0.35);
+    border-radius: 9999px;
+    cursor: pointer;
+    pointer-events: auto;
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+    animation: heroScrollBob 2s ease-in-out infinite;
+    transition: opacity 0.3s ease, border-color 0.3s ease;
+  }
+  .hero-scroll-cue:hover {
+    border-color: rgba(240, 237, 235, 0.7);
+  }
+  .hero-scroll-cue svg {
+    width: 22px;
+    height: 22px;
+  }
+}
+@keyframes heroScrollBob {
+  0%,
+  100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) translateY(5px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-scroll-cue {
+    animation: none !important;
+  }
+}
+
 /* Shrink the centre logo on phones (~2.5–3rem). !important beats the arbitrary
    Tailwind clamp() class on the same element. */
 @media (max-width: 767px) {

@@ -635,6 +635,26 @@ export default function Hero() {
         ))}
       </div>
 
+      {/* Scroll cue — mobile/tablet only (CSS-gated). Centred at the bottom of the
+          hero; taps scroll smoothly to the first section below. Hidden while a
+          project page or the menu is open so it never floats over them. */}
+      {!project && !menuOpen && (
+        <button
+          type="button"
+          aria-label="Scroll to content"
+          className="hero-scroll-cue"
+          onClick={() => {
+            const target = document.getElementById('products')
+            if (window.__lenis) window.__lenis.scrollTo(target, { offset: 0 })
+            else target?.scrollIntoView({ behavior: 'smooth' })
+          }}
+        >
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 9l6 6 6-6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
+      )}
+
       {/* Project detail overlay — sits above the sphere (z-5000) but below the
           nav (z-6000) so the nav / hamburger stay usable throughout. Mobile gets a
           vertical, scrollable variant; tablet + desktop keep the two-column page. */}
